@@ -17,6 +17,8 @@ export const listar = manipuladorAsync(async (req, res) => {
     status,
     dataInicio,
     dataFim,
+    dataConclusaoInicio,
+    dataConclusaoFim,
     busca,
     policial: policialId,
   } = req.query;
@@ -33,6 +35,16 @@ export const listar = manipuladorAsync(async (req, res) => {
       const fim = parseDateBR(dataFim);
       fim.setHours(23, 59, 59, 999);
       filtro.dataRecebimento.$lte = fim;
+    }
+  }
+
+  if (dataConclusaoInicio || dataConclusaoFim) {
+    filtro.dataConclussao = {};
+    if (dataConclusaoInicio) filtro.dataConclussao.$gte = parseDateBR(dataConclusaoInicio);
+    if (dataConclusaoFim) {
+      const fim = parseDateBR(dataConclusaoFim);
+      fim.setHours(23, 59, 59, 999);
+      filtro.dataConclussao.$lte = fim;
     }
   }
 
